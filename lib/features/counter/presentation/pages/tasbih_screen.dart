@@ -6,6 +6,7 @@ import 'package:template/core/services/dependencies.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../../asmaa_allah/presentation/pages/asmaa_allah_screen.dart';
+import '../../../product/presentation/pages/product_screen.dart';
 import '../bloc/counter_bloc.dart';
 
 class TasbihScreen extends StatefulWidget {
@@ -79,6 +80,23 @@ class _TasbihScreenState extends State<TasbihScreen> {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (_) => const AsmaaAllahScreen()),
+                    );
+                  },
+                ),
+                ListTile(
+                  tileColor: Colors.transparent,
+                  leading: Icon(Icons.shopping_bag, color: context.theme.colorScheme.onPrimary),
+                  title: Text(
+                    'Products',
+                    style: context.textTheme.bodyLarge?.copyWith(
+                      color: context.theme.colorScheme.onPrimary,
+                    ),
+                  ),
+                  onTap: () {
+                    Navigator.pop(context);
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (_) => const ProductScreen()),
                     );
                   },
                 ),
