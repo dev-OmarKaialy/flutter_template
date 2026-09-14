@@ -28,11 +28,7 @@ Future<DateTime?> showLocalizedDatePicker({
       return ValueListenableBuilder<Locale>(
         valueListenable: locale,
         builder: (context, value, _) {
-          return Localizations.override(
-            context: context,
-            locale: value,
-            child: child,
-          );
+          return Localizations.override(context: context, locale: value, child: child);
         },
       );
     },

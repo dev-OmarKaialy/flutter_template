@@ -1,10 +1,11 @@
 // ignore_for_file: prefer_single_quotes
 class Assets {
   Assets._();
-  
+
   /// Assets for assetsFontsArfontsItfQomraArabicRegular
   /// assets/fonts/arfonts-itf-qomra-arabic-regular.ttf
-  static const String assetsFontsArfontsItfQomraArabicRegular = "assets/fonts/arfonts-itf-qomra-arabic-regular.ttf";
+  static const String assetsFontsArfontsItfQomraArabicRegular =
+      "assets/fonts/arfonts-itf-qomra-arabic-regular.ttf";
 
   /// Assets for assetsFontsCairoBold
   /// assets/fonts/Cairo-Bold.ttf
@@ -30,4 +31,3 @@ class Assets {
   /// assets/translations/ar.json
   static const String assetsTranslationsAr = "assets/translations/ar.json";
 }
-

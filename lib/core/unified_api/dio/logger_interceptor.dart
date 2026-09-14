@@ -5,14 +5,15 @@ import 'package:logger/logger.dart';
 @lazySingleton
 class LoggerInterceptor extends Interceptor {
   final _logger = Logger(
-      printer: PrettyPrinter(
-    methodCount: 0,
-    errorMethodCount: 5,
-    lineLength: 75,
-    colors: true,
-    printEmojis: true,
-    printTime: false,
-  ));
+    printer: PrettyPrinter(
+      methodCount: 0,
+      errorMethodCount: 5,
+      lineLength: 75,
+      colors: true,
+      printEmojis: true,
+      printTime: false,
+    ),
+  );
 
   @override
   void onError(DioException err, ErrorInterceptorHandler handler) {
@@ -20,7 +21,8 @@ class LoggerInterceptor extends Interceptor {
     final requestPath = '${options.baseUrl}${options.path}';
     _logger.e('${options.method} request => $requestPath');
     _logger.d(
-        'Error: ${err.error}, code: ${err.response?.statusCode} ,  Message: ${err.message} , body: ${err.response?.data} , ');
+      'Error: ${err.error}, code: ${err.response?.statusCode} ,  Message: ${err.message} , body: ${err.response?.data} , ',
+    );
     return super.onError(err, handler);
   }
 
@@ -30,14 +32,16 @@ class LoggerInterceptor extends Interceptor {
     final query = options.queryParameters;
     final data = options.data;
     _logger.i(
-        "${options.method} request => $requestPath (Query:$query)  (Data:$data), header: ${options.headers}");
+      "${options.method} request => $requestPath (Query:$query)  (Data:$data), header: ${options.headers}",
+    );
     return super.onRequest(options, handler);
   }
 
   @override
   void onResponse(Response response, ResponseInterceptorHandler handler) {
     _logger.d(
-        'StatusCode: ${response.statusCode}, ( ${response.requestOptions.method} ${response.requestOptions.path}  ) ${response.data}'); //${response.data}
+      'StatusCode: ${response.statusCode}, ( ${response.requestOptions.method} ${response.requestOptions.path}  ) ${response.data}',
+    ); //${response.data}
     return super.onResponse(response, handler);
   }
 }

@@ -66,8 +66,7 @@ class _SearchFieldState<T> extends State<_SearchField<T>> {
           if (val.isNotEmpty) {
             if (widget.futureRequestDelay != null) {
               _delayTimer?.cancel();
-              _delayTimer =
-                  Timer(widget.futureRequestDelay ?? Duration.zero, () {
+              _delayTimer = Timer(widget.futureRequestDelay ?? Duration.zero, () {
                 widget.futureRequest(val);
               });
             } else {
@@ -89,36 +88,27 @@ class _SearchFieldState<T> extends State<_SearchField<T>> {
           suffixIcon: GestureDetector(
             onTap: onClear,
             child: ListenableBuilder(
-                listenable: widget.searchCtrl,
-                builder: (context, c) {
-                  return Icon(
-                      widget.searchCtrl.text.isEmpty
-                          ? Icons.refresh
-                          : Icons.close,
-                      color: Colors.grey,
-                      size: 20);
-                }),
+              listenable: widget.searchCtrl,
+              builder: (context, c) {
+                return Icon(
+                  widget.searchCtrl.text.isEmpty ? Icons.refresh : Icons.close,
+                  color: Colors.grey,
+                  size: 20,
+                );
+              },
+            ),
           ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(
-              color: Colors.grey.withOpacity(.25),
-              width: 1,
-            ),
+            borderSide: BorderSide(color: Colors.grey.withOpacity(.25), width: 1),
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(
-              color: Colors.grey.withOpacity(.25),
-              width: 1,
-            ),
+            borderSide: BorderSide(color: Colors.grey.withOpacity(.25), width: 1),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: BorderSide(
-              color: Colors.grey.withOpacity(.25),
-              width: 1,
-            ),
+            borderSide: BorderSide(color: Colors.grey.withOpacity(.25), width: 1),
           ),
         ),
       ),

@@ -78,7 +78,7 @@ class ApiClient {
     ProgressCallback? onSendProgress,
     ProgressCallback? onReceiveProgress,
   }) async {
-        await resetHeader();
+    await resetHeader();
 
     return await dio.putUri(
       uri,
@@ -91,7 +91,6 @@ class ApiClient {
   }
 
   Future<Response> delete(
-
     Uri uri, {
 
     data,
@@ -99,7 +98,7 @@ class ApiClient {
     Options? options,
     CancelToken? cancelToken,
   }) async {
-          await resetHeader();
+    await resetHeader();
 
     return await dio.deleteUri(uri, data: data, options: options, cancelToken: cancelToken);
   }

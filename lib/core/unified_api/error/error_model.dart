@@ -13,10 +13,7 @@ class ErrorMessageModel extends Equatable {
     } else {
       error = json["message"].toString();
     }
-    return ErrorMessageModel(
-      statusMessage: error,
-      success: json["success"] ?? false,
-    );
+    return ErrorMessageModel(statusMessage: error, success: json["success"] ?? false);
   }
 
   @override

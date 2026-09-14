@@ -26,9 +26,8 @@ class InMemoryCounterLocalDataSource implements CounterLocalDataSource {
 
   InMemoryCounterLocalDataSource({required this.storage});
   @override
-  Future<CounterEntity> getCounter() async => CounterEntity(
-    value: (int.parse(await storage.read(key: 'counter') ?? '0')),
-  );
+  Future<CounterEntity> getCounter() async =>
+      CounterEntity(value: (int.parse(await storage.read(key: 'counter') ?? '0')));
 
   @override
   Future<CounterEntity> incrementCounter() async {
@@ -36,9 +35,7 @@ class InMemoryCounterLocalDataSource implements CounterLocalDataSource {
       key: 'counter',
       value: '${(int.parse(await storage.read(key: 'counter') ?? '0')) + 1}',
     );
-    return CounterEntity(
-      value: (int.parse(await storage.read(key: 'counter') ?? '0')),
-    );
+    return CounterEntity(value: (int.parse(await storage.read(key: 'counter') ?? '0')));
   }
 
   @override
@@ -48,8 +45,6 @@ class InMemoryCounterLocalDataSource implements CounterLocalDataSource {
 
     await storage.write(key: 'counter', value: '$nextValue');
 
-    return CounterEntity(
-      value: (int.parse(await storage.read(key: 'counter') ?? '0')),
-    );
+    return CounterEntity(value: (int.parse(await storage.read(key: 'counter') ?? '0')));
   }
 }

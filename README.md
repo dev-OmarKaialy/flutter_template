@@ -4,7 +4,7 @@ Production-oriented Flutter template using:
 
 - Clean Architecture (`data`, `domain`, `presentation`)
 - BLoC pattern for state management
-- TDD-first workflow with unit tests
+- AI coding-agent configuration (Claude Code, Cursor, Codex, Copilot): see `AGENTS.md`
 - `get_it` + `injectable` for dependency injection
 
 ## Packages used
@@ -47,49 +47,40 @@ lib/features/<feature_name>/
   pages/
 ```
 
-Template example implemented in this repo:
-
-- `features/counter/data`: data source + repository implementation
-- `features/counter/domain`: entity + repository contract + use cases
-- `features/counter/presentation`: BLoC + page
-- `features/counter/di`: feature dependency registration
+Reference feature: `features/asmaa_allah` (remote API → datasource → repository → use case → BLoC → screen; data models are used directly in domain contracts). Data models live in `data/models/`, and feature widgets in `presentation/widgets/`.
 
 ## DI and startup flow
 
 `lib/main.dart` bootstraps in this order:
 
 1. `WidgetsFlutterBinding.ensureInitialized()`
-2. `configureDependencies()` for shared/core services
-3. `registerCounterFeatureDependencies()` for feature services
-4. `runApp(const TemplateApp())`
+2. `EasyLocalization.ensureInitialized()`
+3. `configureDependencies()` registers everything annotated with `injectable` (generated `lib/core/services/dependencies.config.dart`)
+4. `runApp(EasyLocalization(child: TemplateApp()))`
 
 ## Team workflow (clone and run)
 
+The Flutter SDK is managed with [FVM](https://fvm.app) (`.fvmrc`):
+
 ```bash
-flutter pub get
-flutter run
+fvm flutter pub get
+fvm flutter run
 ```
 
 Run tests:
 
 ```bash
-flutter test
+fvm flutter test
 ```
 
-Regenerate injectable files after changing annotations:
+Regenerate code (injectable, freezed, json_serializable) after changing annotations or models:
 
 ```bash
-flutter pub run build_runner build --delete-conflicting-outputs
+fvm dart run build_runner build --delete-conflicting-outputs
 ```
 
-## TDD guidelines
+## AI coding agents
 
-When adding a new feature:
+`AGENTS.md` holds the shared instructions for Claude Code, Cursor, Codex and GitHub Copilot: global rules, workflow, validation levels, and this project's profile. Path-scoped rules live in `.agents/rules/` and workflow skills in `.agents/skills/`. Agents ask per task whether to write tests.
 
-1. Write domain/use-case tests first.
-2. Implement domain contracts and use cases.
-3. Add BLoC tests for event -> state transitions.
-4. Implement data/repository layer.
-5. Build the page/widget layer last.
-
-Keep domain pure (no Flutter imports), isolate data concerns, and let the BLoC coordinate the use cases.
+Maintainer guide (where to add rules, regenerating the tool adapters): `docs/agents/README.md`. Known issues and legacy patterns: `docs/agents/known-issues.md`.

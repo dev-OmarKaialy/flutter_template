@@ -46,3 +46,7 @@ app.*.map.json
 
 # FVM Version Cache
 .fvm/
+# Personal agent config (not shared)
+CLAUDE.local.md
+.claude/settings.local.json
+AGENTS.override.md

@@ -4,7 +4,7 @@ import 'package:template/core/extensions/context_extensions.dart';
 import 'package:template/core/services/dependencies.dart';
 import 'package:template/core/utils/request_status.dart';
 
-import '../../../counter/presentation/pages/tasbih_screen.dart';
+import '../../../counter/presentation/pages/counter_screen.dart';
 import '../bloc/asmaa_bloc.dart';
 
 class AsmaaAllahScreen extends StatefulWidget {
@@ -57,7 +57,7 @@ class _AsmaaAllahScreenState extends State<AsmaaAllahScreen> {
                 Navigator.pop(context);
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (_) => const TasbihScreen()),
+                  MaterialPageRoute(builder: (_) => const CounterScreen()),
                 );
               },
             ),

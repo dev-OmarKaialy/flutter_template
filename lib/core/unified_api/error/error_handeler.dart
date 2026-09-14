@@ -79,12 +79,14 @@ class ErrorHandler implements Exception {
             return ServerFailure(
               message: error.response?.data is! Map
                   ? 'Cant parse'
-                  : error.response?.data["errors"]?.toString() ??
+                  : error.response?.data["errors"]?.toString  () ??
                         error.response?.data["message"]?.toString() ??
                         '',
               statusCode: error.response?.statusCode ?? ResponseCode.BAD_REQUEST,
             );
         }
+      default:
+        return DataSource.DEFAULT.getFailure();
     }
   }
 }
